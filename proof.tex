@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{An exact certificate for ten-point powerset partition games}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Wiesner's conjecture in the powerset partition game holds for every
+ground set of size at most ten. For nine or ten points, the cases
+left by earlier bounds have 25 through 29 blocks. We certify them
+by combining terminal-cover signatures with a shattering bound.
+The computation enumerates 3,007 profiles of point signatures
+and uses integer arithmetic for all bounds.
+\end{abstract}
+
+\section{Game and the upper bound in a counterexample}
+
+Partition the nonempty subsets of a nonempty \(n\)-point set \(V\)
+into \(m\) nonempty blocks. Start at any point. A block is active
+if some member meets the chosen set \(J\). A legal next point comes
+from a member of an active block disjoint from \(J\).
+Wiesner \cite{question} asks for a terminal play activating
+at least \(\lceil m/2\rceil\) blocks.
+
+\begin{theorem}
+Every such partition has a terminal play attaining the target
+when \(1\le n\le10\).
+\end{theorem}
+
+Active blocks persist and each play is finite. It suffices to
+find a legal prefix attaining the target. The existing proofs
+handle \(n\le8\), all \(m\le24\), and \(m\ge30\) at \(n=9,10\)
+\cite{terminal,seven,density}. We therefore assume \(n=9\) or \(10\)
+and \(25\le m\le29\). A prefix of length \(k=n-3\) leaves three
+points unchosen. Every inactive block has a distinct nonempty
+member among the at most seven nonempty subsets of those points.
+Since \(7\le\lfloor m/2\rfloor\), such a prefix attains the target.
+
+For a member \(S\), let \(U(S)\) be the union of its block, and put
+\[
+ W=\sum_{\varnothing\ne S\subseteq V}|U(S)\setminus S|.
+\]
+If there is no \(k\)-point prefix, the witness bound
+\cite{density} implies
+\[
+ W\le n\sum_{i=0}^{k-3}\binom{n-1}{i}
+ =\begin{cases}837 & n=9,\\ 2560 & n=10.\end{cases}            \tag{1}
+\]
+To recall the argument, fix a first point \(x\).
+Let \(\mathcal D_x\) consist of all nonempty \(S\) with
+\(x\in U(S)\setminus S\). Each of these members is in an active
+block from that start. If the traces of \(\mathcal D_x\)
+on a \((k-2)\)-set include all its subsets, choose those
+\(k-2\) points using the singleton traces, then make one more
+move with a witness having empty trace. Those witnesses avoid
+the first point and the previously chosen points at each use.
+That would yield \(k\) points. The Sauer--Shelah bound on the
+size of a family shattering no \((k-2)\)-set is
+\(\sum_{i=0}^{k-3}\binom{n-1}{i}\).
+Sum over \(x\), using the identity \(W=\sum_x|\mathcal D_x|\).
+
+\section{Terminal covers and the lower bound}
+
+Assume a counterexample. Put \(t=\lceil m/2\rceil-1\), so every
+reachable terminal set activates at most \(t\) blocks.
+Every point lies in such a terminal set by starting at it and
+extending to termination. Take a cover \(J_1,\dots,J_q\) of \(V\)
+by the fewest reachable terminal sets. One or two terminals
+cannot cover \(V\), because their total score would be at least
+\(m>2t\). Each \(J_i\) has a private point, lying in no other \(J_j\),
+since deleting \(J_i\) would otherwise still leave a cover.
+
+For a point \(x\), put \(\tau(x)=\{i:x\in J_i\}\).
+Call \(\sigma(S)=\bigcup_{x\in S}\tau(x)\) the signature of \(S\).
+Every member of a block has the same signature, since at each
+terminal a block either has all its members meeting it or has
+none. A block with both kinds of member would be active and
+would permit another move. Each nonempty \(I\subseteq[q]\)
+occurs as a signature by taking one private point of each
+indicated \(J_i\). Thus \(2^q-1\le m\), which implies \(q=3\)
+or \(q=4\).
+
+When \(q=3\), at least two points have each singleton type.
+To see this, let \(a_i,b_{ij},c\) count the blocks of signatures
+\(\{i\},\{i,j\},[3]\) respectively. The sum of the terminal
+scores at \(J_j,J_k\), for distinct \(i,j,k\), equals
+\(m-a_i+b_{jk}+c\). It is at most \(2t\), hence
+\(a_i\ge m-2t+b_{jk}+c\ge3\).
+The corresponding blocks contain only subsets of points
+of type \(\{i\}\). Fewer than two such points could
+support at most one nonempty member.
+
+For each nonempty signature \(I\), set
+\(V_I=\{x\in V:\tau(x)\subseteq I\}\) and write \(N_I\) for
+the number of blocks of signature \(I\).
+Every member with signature \(I\) is contained in \(V_I\),
+which itself has signature \(I\) by the private points.
+The block containing \(V_I\) therefore has union \(V_I\).
+If all unions were \(V_I\) within each signature, the sum
+of distances would be
+\[
+ W_0=\sum_{\varnothing\ne S\subseteq V}(|V_{\sigma(S)}|-|S|).
+\]
+For \(U\subseteq V_I\), let \(C(U,I)\) be the number
+of subsets of \(U\) with signature exactly \(I\).
+An extra block of signature \(I\) and union \(U\) can reduce
+the contribution of each of its members by \(|V_I|-|U|\).
+Since all its members are distinct subsets of \(U\) with
+signature \(I\), its total saving is at most
+\((|V_I|-|U|)C(U,I)\). Let \(s_I\) be the maximum of this
+quantity over unions \(U\) with signature \(I\). Thus
+\[
+ W\ge W_0-\sum_{I\ne\varnothing}s_I e_I,\qquad e_I=N_I-1.       \tag{2}
+\]
+The constraints on the nonnegative integers \(e_I\) are
+\[
+ \sum_I e_I=m-(2^q-1)=E,\qquad
+ \sum_{I\ni i}e_I\le t-2^{q-1}\ (i\in[q]),\qquad
+ e_I\le C(V_I,I)-1.                                          \tag{3}
+\]
+The first equality uses the total number of blocks.
+The cap for each \(i\) subtracts the \(2^{q-1}\) baseline
+signatures that are active at \(J_i\). The last cap holds
+because each block needs its own member.
+
+\section{Exact enumeration}
+
+Only the multiset of point types matters in (2)--(3).
+Start with two compulsory points of each singleton type
+if \(q=3\), and one if \(q=4\). Enumerate all nondecreasing
+lists of the remaining types from the \(2^q-1\) possible
+nonempty types. For labels related by a permutation of the
+\(q\) terminals, keep the lexicographically first such list.
+The compulsory types are invariant under label permutations,
+so every admissible multiset is represented.
+
+For each representative, enumerate all nonempty subsets to
+compute \(W_0\) and \(s_I\). In the default verification,
+\(C(U,I)\) is obtained by inclusion--exclusion over the
+labels in \(I\):
+\[
+ C(U,I)=\sum_{K\subseteq I}(-1)^{|I|-|K|}
+                   2^{|U\cap V_K|}.                         \tag{4}
+\]
+Here \(V_\varnothing=\varnothing\). For \(U\subseteq V_I\),
+the subsets whose signature lies in \(K\) are exactly the
+subsets of \(U\cap V_K\), giving the terms in (4).
+The verifier also implements an alternative calculation
+that counts these subsets directly.
+
+To bound savings, sum the per-terminal bounds (3) and
+subtract \(E\) to get
+\[
+ \sum_I(|I|-1)e_I\le D=qt-m-(q-2)2^{q-1}-1 .
+\]
+Let \(s=\max_i s_{\{i\}}\) and let \(\rho\) be the maximum
+of zero and the ratios \((s_I-s)/(|I|-1)\) for \(|I|\ge2\).
+Because \(s_I\le s+\rho(|I|-1)\) for every \(I\),
+total savings are at most \(\lfloor Es+D\rho\rfloor\).
+When this bound leaves \(W\) at or below (1), enumerate
+the \(e_I\) subject to (3). Recursively choose \(e_I\)
+from zero to the minimum of the remaining total, its own
+cap, and all remaining terminal caps for labels in \(I\).
+Subtract it from each of those residual resources before
+processing the next signature. At total zero, all further
+\(e_I\) must be zero. This recursion enumerates every
+feasible vector and returns its maximum saving.
+If no vector is feasible, the profile is excluded.
+
+The following table gives the minimum of the certified
+lower bounds over the profiles that survive the
+cardinality constraints used for each row.
+\begin{center}
+\begin{tabular}{rr|r|r|rrrrr}
+\(n\)&\(q\)&profiles&upper \(W\)&\(m=25\)&26&27&28&29\\\hline
+9&3&23&837&1082&1127&992&1037&902\\
+9&4&736&837&1126&1141&1036&1051&946\\
+10&3&51&2560&2698&2791&2664&2605&2590\\
+10&4&2197&2560&2806&2835&2620&2651&2562
+\end{tabular}
+\end{center}
+There are 15 refinements, including nine profiles for which
+(3) has no feasible vector. Each remaining lower bound
+exceeds the upper bound in (1).
+The four profile counts are also checked with Burnside's
+lemma. For each terminal-label permutation, the multiset
+multiplicities are constant along its cycles on nonempty
+types. A cycle of size \(j\) contributes the series
+\(1+X^j+X^{2j}+\cdots\) to the count of fixed lists.
+The coefficient of the number of free points in the
+product counts those lists. Averaging over permutations
+gives the number of representative multisets.
+This completes the proof.
+
+\section*{Reproduction and AI assistance}
+The Python verifier compares its computed table and
+refinements with the included certificate. A second mode
+recalculates the same certificate with direct submask
+enumeration. The code proves the finite inequalities used
+above by integer enumeration. The mathematical argument
+explains why those inequalities suffice for all partitions.
+
+Zhang Weizhi (Capital Medical University) directed the project.
+OpenAI Codex developed the argument, enumeration code, and
+manuscript. Independent human review has not been recorded.
+\begin{thebibliography}{9}
+\bibitem{question} F. Wiesner, Improved conjecture about partitions
+of the powerset without the empty set, MathOverflow 455120 (2023).
+\href{https://mathoverflow.net/questions/455120}{Original question}.
+\bibitem{terminal} Zhang Weizhi, Terminal covers in the powerset
+partition game (2026).
+\href{https://github.com/Thaumy810975/powerset-partition-terminal-covers}{Repository}.
+\bibitem{seven} Long legal plays in the powerset partition game (2026).
+\href{https://github.com/Thaumy810975/powerset-partition-game-seven}{Repository}.
+\bibitem{density} Zhang Weizhi, A density bound for the powerset
+partition game (2026).
+\href{https://github.com/Thaumy810975/powerset-partition-game-density}{Repository}.
+\end{thebibliography}
+\end{document}
